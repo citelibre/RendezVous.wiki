@@ -46,7 +46,7 @@ For the theme, you can overwrite your default config for your different plugins.
 ## Recommandation
 Firstly, we recommend to import these projects in your application for realize your template more easily and save time.
 
-For that copy the src and webapp folder in respectively src and webapp folder in citelibre-rendezvous folder.
+For that, copy the src and webapp folders of the theme and library projects in the src and webapp folders in the citelibre-rendezvous folder.
 
 After that, replace these lines in the Dockerfile : 
 ```Dockerfile
@@ -65,7 +65,7 @@ Now, you can launch project in the root project with the `make test` command.
 When you are satisfied with your modifications you can create your plugin with the chapters bellow.
 
 ## Requirement
-- Naven: `3.6.3`
+- Maven: `3.6.3`
 - OpenJDK : `11`
 - Fork the theme project and add your different modifications
 
@@ -81,8 +81,34 @@ $ mvn clean install
 ```
 
 ## How to store and release in your Github repository
+### POM file
+Edit the pom file with your environment (Github url, name of your template, version, etc).
+
+Example with this repository [https://github.com/sbelondr/theme-citelibre](https://github.com/sbelondr/theme-citelibre):
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/maven-v4_0_0.xsd">
+    <parent>
+        <artifactId>lutece-site-pom</artifactId>
+        <groupId>fr.paris.lutece.tools</groupId>
+        <version>3.2.2</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.sbelondr</groupId>
+    <artifactId>theme-citelibre</artifactId>
+    <packaging>lutece-site</packaging>
+    <name>Site Theme CiteLibre</name>
+    <version>v1.0.2</version>
+    <description></description>
+    <scm>
+        <connection>scm:git:https://github.com/sbelondr/theme-citelibre.git</connection>
+        <developerConnection>scm:git:https://github.com/sbelondr/theme-citelibre.git</developerConnection>
+        <tag>HEAD</tag>
+        <url>https://github.com/sbelondr/theme-citelibre.git</url>
+    </scm>
+```
 ### Create CI
-This CI create a new release while building your project to store the jar file in the releases.
+This CI create a new release while building your project to store the `jar` file in the releases.
 ```yaml
 name: Build and Release
 on:
@@ -145,7 +171,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./theme-citelibre-v1.0.2.jar
+          asset_path: ./theme-citelibre-v1.0.2.jar # change with your pom settings
           asset_name: theme-citelibre-${{ env.TAG_NAME }}.jar
           asset_content_type: application/java-archive
 ```
