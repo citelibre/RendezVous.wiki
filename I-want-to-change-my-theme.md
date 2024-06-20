@@ -1,3 +1,7 @@
+You have two method for edit your theme, you can simply edit some parameters in the Backoffice. But you can't have complex editing, just website logo, name of site, dark or light theme, etc. If this is enough for you go to [Easy Mode](#easy-mode) chapter.
+
+If you want realize your own theme go to [Expert mode](#sunglasses-expert-mode) chapter.
+
 # Easy mode
 ## Front
 You can change different settings in the backoffice. Go to : 
@@ -31,17 +35,6 @@ If you want to realize a personal theme, you must edit and configure the default
 - [theme-citelibre](https://github.com/citelibre/theme-citelibre)
 > theme stock all template html / css, you can overwrite default theme and you can have special template for the different plugins.
 
-## Requirement
-maven: `3.6.3`
-
-java : `11`
-
-### Environment
-Don't forget to add JAVA_HOME in your environment:
-```
-$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk/
-```
-
 ## Architecture
 In the webapp/WEB-INF/templates folder, you can find two important folder :
 - admin for the backoffice theme
@@ -50,15 +43,44 @@ In the webapp/WEB-INF/templates folder, you can find two important folder :
 ### Plugins theme
 For the theme, you can overwrite your default config for your different plugins. You can find different example here : https://github.com/citelibre/theme-citelibre/tree/develop/webapp/WEB-INF/templates/skin/plugins
 
-## How to build
+## Recommandation
+Firstly, we recommend to import these projects in your application for realize your template more easily and save time.
+
+For that copy the src and webapp folder in respectively src and webapp folder in citelibre-rendezvous folder.
+
+After that, replace these lines in the Dockerfile : 
+```Dockerfile
+# Add webapps folder
+COPY webapp/WEB-INF webapps/rendezvous/WEB-INF/
+COPY webapp/js webapps/rendezvous/js/
+```
+by that:
+```Dockerfile
+# Add webapps folder
+COPY webapp/* webapps/rendezvous/
+```
+
+Now, you can launch project in the root project with the `make test` command.
+
+When you are satisfied with your modifications you can create your plugin with the chapters bellow.
+
+## Requirement
+- Naven: `3.6.3`
+- OpenJDK : `11`
+- Fork the theme project and add your different modifications
+
+### Environment
+Don't forget to add JAVA_HOME in your environment:
+```
+$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk/
+```
+
+## How to build your theme
 ```
 $ mvn clean install
 ```
 
-## How to store and release in Github repository
-
-Firstly, fork the theme project.
-
+## How to store and release in your Github repository
 ### Create CI
 This CI create a new release while building your project to store the jar file in the releases.
 ```yaml
@@ -130,9 +152,8 @@ jobs:
 
 ### Create new tag
 ```
-git tag v1.0.2
-git push origin v1.0.2
-
+$ git tag v1.0.2
+$ git push origin v1.0.2
 ```
 
 ## How to use my new theme in my project
