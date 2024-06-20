@@ -1,5 +1,5 @@
-# Front
-
+# Easy mode
+## Front
 You can change different settings in the backoffice. Go to : 
 
 > Site > Gestion des propriétés du site > Propriété par défaut du site or Configuration du thème citelibre
@@ -8,23 +8,149 @@ You can change different settings in the backoffice. Go to :
 
 ![image](https://github.com/citelibre/RendezVous/assets/45309719/3b5fd8c7-6afa-4fd1-ad8e-20a291b595a5)
 
-## Gestion des propriétés du site
+### Manage the properties of the website
 
 You can change : 
 - name of site
 - logo of site
 - dark or light theme
 
-## Configuration du thème
+### Setup your theme
 You can change some property name of this site in this page.
 
 ![image](https://github.com/citelibre/RendezVous/assets/45309719/f6e4b7a8-096a-4ac5-864b-9f04bf1b4f23)
 
-
-# Back office
+## Back office
 You can edit back office theme here : http://localhost:8080/rendezvous/jsp/admin/AdminTechnicalMenu.jsp?tab=autoincludes
 
-# Expert mode
-If you want to realize a personal theme, you must edit and configure the default theme. You can find these theme in these repository and create your properly plugin :
-- https://github.com/citelibre/theme-citelibre
-- https://github.com/citelibre/library-theme-citelibre
+# :sunglasses: Expert mode
+If you want to realize a personal theme, you must edit and configure the default theme. You can get inspired with our theme in these repositories and create your properly plugin by forking them.
+
+- [library-theme-citelibre](https://github.com/citelibre/library-theme-citelibre)
+> library stock all text display in plugin. With this, you can translate your theme in different languages.
+- [theme-citelibre](https://github.com/citelibre/theme-citelibre)
+> theme stock all template html / css, you can overwrite default theme and you can have special template for the different plugins.
+
+## Requirement
+maven: `3.6.3`
+
+java : `11`
+
+### Environment
+Don't forget to add JAVA_HOME in your environment:
+```
+$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk/
+```
+
+## Architecture
+In the webapp/WEB-INF/templates folder, you can find two important folder :
+- admin for the backoffice theme
+- skin for the frontoffice theme
+
+### Plugins theme
+For the theme, you can overwrite your default config for your different plugins. You can find different example here : https://github.com/citelibre/theme-citelibre/tree/develop/webapp/WEB-INF/templates/skin/plugins
+
+## How to build
+```
+$ mvn clean install
+```
+
+## How to store and release in Github repository
+
+Firstly, fork the theme project.
+
+### Create CI
+This CI create a new release while building your project to store the jar file in the releases.
+```yaml
+name: Build and Release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v3
+        with:
+          java-version: '11'
+          distribution: 'adopt'
+
+      - name: Build with Maven
+        run: mvn clean install
+
+      - name: Archive Artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: built-artifact
+          path: target/*.jar
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v3
+        with:
+          name: built-artifact
+          path: ./
+
+      - name: Create GitHub Release
+        id: create_release
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |
+            Release notes for ${{ github.ref }}
+          draft: false
+          prerelease: false
+
+      - name: Extract tag name
+        id: extract_tag
+        run: echo "TAG_NAME=${GITHUB_REF##*/}" >> $GITHUB_ENV
+
+      - name: Upload JAR to Release
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ steps.create_release.outputs.upload_url }}
+          asset_path: ./theme-citelibre-v1.0.2.jar
+          asset_name: theme-citelibre-${{ env.TAG_NAME }}.jar
+          asset_content_type: application/java-archive
+```
+
+### Create new tag
+```
+git tag v1.0.2
+git push origin v1.0.2
+
+```
+
+
+## How to use my new theme in my project
+
+In your pom file, add this lines:
+```xml
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
+[...]
+        <dependency>
+            <groupId>com.github.sbelondr</groupId>
+            <artifactId>theme-citelibre</artifactId>
+            <version>v1.0.5</version>
+        </dependency>
+```
