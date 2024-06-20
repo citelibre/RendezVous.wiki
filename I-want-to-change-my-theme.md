@@ -135,8 +135,9 @@ git push origin v1.0.2
 
 ```
 
-
 ## How to use my new theme in my project
+
+> For the private project, you have instruction to setup the authentication here : [documentation Jitpack](https://docs.jitpack.io/private/)
 
 In your pom file, add this lines:
 ```xml
