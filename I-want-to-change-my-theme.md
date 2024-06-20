@@ -36,9 +36,21 @@ If you want to realize a personal theme, you must edit and configure the default
 > theme stock all template html / css, you can overwrite default theme and you can have special template for the different plugins.
 
 ## Architecture
-In the webapp/WEB-INF/templates folder, you can find two important folder :
-- admin for the backoffice theme
-- skin for the frontoffice theme
+For editing the theme, go to theme-citelibre/webapp folder:
+- `WEB-INF`
+  - `templates`
+    - `admin` for the back-office html template
+    - `skin` for the front-office html template
+- `css` front-office css
+  - `admin` back-office css
+  - `plugins` plugins css for the front-office
+- `fonts` for add new fonts for your website
+- `images`
+- `js` script js for the front-office
+  - `admin` script js for the back-office
+  - `plugins` script js for the front-office
+- `webfonts`
+
 
 ### Plugins theme
 For the theme, you can overwrite your default config for your different plugins. You can find different example here : https://github.com/citelibre/theme-citelibre/tree/develop/webapp/WEB-INF/templates/skin/plugins
