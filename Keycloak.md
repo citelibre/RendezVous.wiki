@@ -1,17 +1,27 @@
-By default keycloak use mysql for his database.
+Keycloak is an openId connect authentication tools that allows single-sign-on features.
 
-If you want to use an external keycloak or an another OpenID provider please modify oauth2_context.xml in
-citelibre-rendez/webapp/WEB-INF/conf/override/plugins (for change callbackurl, client id, client secret...)
-and in docker compose delete keycloak entry
+For now, it is set so that only front-end users (citizens) can connect. Back-end users log in directly thanks to the Lutece local database. BO authentication will soon be possible with Keycloak as well (WIP).
 
+It uses the given MariaDB database for its own purpose.
 
-You can access to keycloak via http://localhost:8081/ => admin / admin1234
+# Administrate
 
-For test openid connection launch the following url :
+One can access the keycloak admin interface via http://localhost:8081/ and log in with the following credentials: login:admin, password:admin1234
 
-http://localhost:8080/rendezvous/jsp/site/Portal.jsp?page=oauth2
+Users can be managed in the administration interface under Manage / Client.
 
-and click on oauth2 image.
+A demo front office user is already set: login: test@paris.fr, password: test1234=TEST1234.
 
-Users can be created in keycloak backend => Manage / Client
-or for demo you can use user demo : test@paris.fr / test1234=TEST1234 
+# Use
+
+To test the openid-based connection, follow the link "Log in" provided in the main menu in the front office pages and simply fill the form fields.  
+
+# Other uses
+
+## Deactivate to use your own OpenID-based authentication system
+If you want to use an external keycloak or an another OpenID provider please change its configuration in _oauth2_context.xml_ in
+citelibre-rendezvous/webapp/WEB-INF/conf/override/plugins (for change callbackurl, client id, client secret...)
+and in docker compose delete keycloak entry.
+
+## Connect it to your own company directory
+You can directly configure Keycloak so it connects with your enterprise directory. Follow the official documentation here : https://www.keycloak.org/docs/latest/server_admin/
