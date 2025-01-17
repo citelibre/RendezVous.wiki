@@ -5,7 +5,7 @@ CiteLibre Rendez-Vous allows you to easily manage the availabilities of your pub
 The full application is a combination of :
 - The CiteLibre web application that allows 
   - users to take appointments
-  - back office admins to adminstrate the website - no technical skills required
+  - back office admins to administrate the website - no technical skills required
 - Its related database that holds a full dataset for you to use/reuse/learn from
 - Keycloak that allows a single-sign-on feature that can simulate a Citizen Management System to log in and access his data to pre-fill form fields
 - Matomo to keep track and display statistics based on visits

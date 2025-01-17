@@ -56,8 +56,8 @@ To check that the database is accessible through the container network, open a t
 Matomo is a tool that keeps track and displays statistics based on visits and visitors behaviours. It needs its own database to store and access the required data.
 ```sql
     CREATE DATABASE matomo
-    CREATE USER 'adminmatomo'@'%' IDENTIFIED BY 'motdepasse'; 
-    GRANT ALL PRIVILEGES ON *.* TO 'adminmatomo'@'%';
+    CREATE USER 'root'@'%' IDENTIFIED BY 'root'; 
+    GRANT ALL PRIVILEGES ON *.* TO 'root'@'%';
 ```
 
 # Create a database for Keycloak

@@ -2,7 +2,7 @@
 # Launch your local instance of CiteLibre Rendezvous with Docker Compose
 The given example features all functionnalities to make it complete, but you might as well want to add your own plugins, or remove some (for the specific documentation, [click here](I-want-to-update-my-pom.md)). To do so, go into citelibre-rendezvous directory.
 
-For this purpose, we have included the _make_ util to help you compile and deploy an updated instance of the web application, in case you don't already have it available in your environment. It is stored under utils/make. There are two commands available.
+For this purpose, we use the _make_ util to help you compile and deploy an updated instance of the web application. In case you are running on Windows and don't already have it available in your environment. It is stored under utils/make. There are two commands available.
 
 ## Build and launch all containers
 - If you have the make command available in your path
@@ -10,7 +10,7 @@ For this purpose, we have included the _make_ util to help you compile and deplo
 make test
 ```
 
-- For Windows users, if you don't have make installed, we have included it in the package
+- For Windows users, if you don't have _make_ installed
 ```
 .\utils\make\bin\make.exe test
 ```
